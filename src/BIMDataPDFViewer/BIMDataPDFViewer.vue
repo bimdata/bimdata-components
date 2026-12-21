@@ -22,14 +22,14 @@
         width="100%"
         height="100%"
         type="application/pdf"
-        :data="`${pdfUrl}${page > 1 ? '#page=' + page : ''}`"
+        :data="pdfData"
       ></object>
     </template>
   </div>
 </template>
 
 <script>
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 
 export default {
   props: {
@@ -43,6 +43,14 @@ export default {
     page: {
       type: Number,
       default: 1,
+    },
+    /**
+     * Display the browser PDF viewer tools (toolbar, side panel). Honored by
+     * Chromium based browsers.
+     */
+    toolbar: {
+      type: Boolean,
+      default: true,
     },
   },
   setup(props) {
@@ -58,7 +66,7 @@ export default {
             const blob = await fetch(pdf.file).then(res => res.blob());
             pdfUrl.value = URL.createObjectURL(blob);
           } catch (error) {
-            console.err(
+            console.error(
               "[BIMDataPDFViewer] Error fetching the pdf file.",
               error
             );
@@ -71,9 +79,18 @@ export default {
       { immediate: true }
     );
 
+    // PDF open parameters, in the URL fragment
+    const pdfData = computed(() => {
+      const params = [];
+      if (props.page > 1) params.push(`page=${props.page}`);
+      if (!props.toolbar) params.push("toolbar=0", "navpanes=0");
+      return params.length ? `${pdfUrl.value}#${params.join("&")}` : pdfUrl.value;
+    });
+
     return {
       loading,
       pdfUrl,
+      pdfData,
     };
   },
 };

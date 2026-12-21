@@ -50,9 +50,81 @@
         "buttonText": "Neuer Ordner",
         "addFileButtonText": "Datei hochladen",
         "deleteTitle": "Lösche Dateien",
-        "deleteDetail":"Sie sind im Begriff, die folgenden Dateien / Ordner endgültig zu löschen",
+        "deleteDetail": "Sie sind im Begriff, die folgenden Dateien / Ordner endgültig zu löschen",
         "dmsRoot": "Projektordner",
-        "pdfPageSelectorTitle": "Seite auswählen"
+        "pdfPageSelectorTitle": "Seite auswählen",
+        "searchPlaceholder": "Dateien, Ordner, Typen, Tags suchen…",
+        "projectFiles": "Projektdateien",
+        "recentFiles": "Zuletzt geändert",
+        "filters": "Filter",
+        "tags": "Tags",
+        "results": "Keine Ergebnisse | {n} Ergebnis | {n} Ergebnisse",
+        "items": "Leer | {n} Element | {n} Elemente",
+        "selected": "{n} ausgewählt | {n} ausgewählt | {n} ausgewählt",
+        "inProject": "Gesamtes Projekt",
+        "searchScope": "Suchbereich",
+        "clear": "Zurücksetzen",
+        "clearFilters": "Filter zurücksetzen",
+        "noResults": "Keine Ergebnisse",
+        "noResultsHint": "Versuchen Sie andere Suchbegriffe oder entfernen Sie Filter.",
+        "searchEverywhere": "Im gesamten Projekt suchen",
+        "noFiles": "Noch keine Dateien",
+        "emptyFolderHint": "Dateien hierher ziehen, um sie hochzuladen",
+        "dropFiles": "Dateien ablegen, um sie nach „{name}“ hochzuladen",
+        "uploading": "Wird hochgeladen…",
+        "justNow": "Gerade eben",
+        "viewMode": "Anzeigemodus",
+        "location": "Speicherort",
+        "more": "Mehr",
+        "actions": "Aktionen",
+        "showInFolder": "Im Ordner anzeigen",
+        "loadError": "Die Projektdateien konnten nicht geladen werden",
+        "retry": "Erneut versuchen",
+        "sort": {
+            "relevance": "Relevanz",
+            "name": "Name",
+            "date": "Geändert",
+            "size": "Größe",
+            "kind": "Typ"
+        },
+        "views": {
+            "list": "Liste",
+            "grid": "Raster"
+        },
+        "kinds": {
+            "POINT_CLOUD": "Punktwolke",
+            "PHOTOSPHERE": "Photosphäre",
+            "OTHER": "Andere"
+        },
+        "contentMode": "Inhalt",
+        "contentModes": {
+            "browse": {
+                "label": "Baum",
+                "hint": "Ordner und Dateien durchsuchen"
+            },
+            "files": {
+                "label": "Dateien",
+                "hint": "Alle Dateien dieses Ordners und seiner Unterordner"
+            },
+            "folders": {
+                "label": "Ordner",
+                "hint": "Nur Ordner anzeigen"
+            }
+        },
+        "noFolders": "Keine Unterordner",
+        "moreTags": "+{n} Tag | +{n} Tag | +{n} Tags",
+        "searchTags": "Tag suchen",
+        "showFilters": "Filter anzeigen",
+        "hideFilters": "Filter ausblenden",
+        "moreTypes": "+{n} Typ | +{n} Typ | +{n} Typen",
+        "searchTypes": "Typ suchen",
+        "page": "Seite {n}",
+        "pageSelected": "Seite {n} ausgewählt",
+        "selectPage": "Seite auswählen",
+        "pages": "Seiten {list}",
+        "pagesCount": "{n} Seite | {n} Seite | {n} Seiten",
+        "pagesSelected": "{n} Seite ausgewählt | {n} Seite ausgewählt | {n} Seiten ausgewählt",
+        "selectPages": "Seiten auswählen"
     },
     "MetaBuildingStructure": {
         "title": "Meta-Building Structure",

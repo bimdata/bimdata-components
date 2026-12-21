@@ -50,10 +50,81 @@
         "buttonText": "Nouveau dossier",
         "addFileButtonText": "Charger un fichier",
         "deleteTitle": "Supression de fichiers",
-        "deleteDetail":
-            "Vous êtes sur le point de supprimer définitivement les fichiers/dossiers suivants",
+        "deleteDetail": "Vous êtes sur le point de supprimer définitivement les fichiers/dossiers suivants",
         "dmsRoot": "Racine de la GED du projet",
-        "pdfPageSelectorTitle": "Sélectionner une page"
+        "pdfPageSelectorTitle": "Sélectionner une page",
+        "searchPlaceholder": "Rechercher fichiers, dossiers, types, tags…",
+        "projectFiles": "Fichiers du projet",
+        "recentFiles": "Fichiers récents",
+        "filters": "Filtres",
+        "tags": "Tags",
+        "results": "Aucun résultat | {n} résultat | {n} résultats",
+        "items": "Vide | {n} élément | {n} éléments",
+        "selected": "{n} sélectionné | {n} sélectionné | {n} sélectionnés",
+        "inProject": "Tout le projet",
+        "searchScope": "Portée de la recherche",
+        "clear": "Effacer",
+        "clearFilters": "Effacer les filtres",
+        "noResults": "Aucun résultat",
+        "noResultsHint": "Essayez d'autres mots-clés ou retirez des filtres.",
+        "searchEverywhere": "Rechercher dans tout le projet",
+        "noFiles": "Aucun fichier pour le moment",
+        "emptyFolderHint": "Déposez des fichiers ici pour les charger",
+        "dropFiles": "Déposez les fichiers pour les charger dans « {name} »",
+        "uploading": "Chargement…",
+        "justNow": "À l'instant",
+        "viewMode": "Mode d'affichage",
+        "location": "Emplacement",
+        "more": "Plus",
+        "actions": "Actions",
+        "showInFolder": "Afficher dans le dossier",
+        "loadError": "Impossible de charger les fichiers du projet",
+        "retry": "Réessayer",
+        "sort": {
+            "relevance": "Pertinence",
+            "name": "Nom",
+            "date": "Modifié",
+            "size": "Taille",
+            "kind": "Type"
+        },
+        "views": {
+            "list": "Liste",
+            "grid": "Grille"
+        },
+        "kinds": {
+            "POINT_CLOUD": "Nuage de points",
+            "PHOTOSPHERE": "Photosphère",
+            "OTHER": "Autre"
+        },
+        "contentMode": "Contenu",
+        "contentModes": {
+            "browse": {
+                "label": "Arbre",
+                "hint": "Parcourir les dossiers et fichiers"
+            },
+            "files": {
+                "label": "Fichiers",
+                "hint": "Tous les fichiers de ce dossier et de ses sous-dossiers"
+            },
+            "folders": {
+                "label": "Dossiers",
+                "hint": "Afficher uniquement les dossiers"
+            }
+        },
+        "noFolders": "Aucun sous-dossier",
+        "moreTags": "+{n} tag | +{n} tag | +{n} tags",
+        "searchTags": "Rechercher un tag",
+        "showFilters": "Afficher les filtres",
+        "hideFilters": "Masquer les filtres",
+        "moreTypes": "+{n} type | +{n} type | +{n} types",
+        "searchTypes": "Rechercher un type",
+        "page": "Page {n}",
+        "pageSelected": "Page {n} sélectionnée",
+        "selectPage": "Sélectionnez une page",
+        "pages": "Pages {list}",
+        "pagesCount": "{n} page | {n} page | {n} pages",
+        "pagesSelected": "{n} page sélectionnée | {n} page sélectionnée | {n} pages sélectionnées",
+        "selectPages": "Sélectionnez des pages"
     },
     "MetaBuildingStructure": {
         "title": "Structure Méta-Building",

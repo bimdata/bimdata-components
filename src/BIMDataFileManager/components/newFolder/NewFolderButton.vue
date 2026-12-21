@@ -1,16 +1,19 @@
 <template>
   <div class="folder-creation-button" v-click-away="close">
     <BIMDataButton
-      width="100%"
+      :width="compact ? height : '100%'"
       :height="height"
       color="primary"
       fill
       radius
+      :icon="compact"
       :disabled="disabled"
+      :title="$t('FileManager.buttonText')"
+      :aria-label="$t('FileManager.buttonText')"
       @click="toggle"
     >
-      <BIMDataIconAddFolder size="xs" margin="0 6px 0 0" />
-      <span>{{ $t("FileManager.buttonText") }}</span>
+      <BIMDataIconAddFolder size="xs" :margin="compact ? '0' : '0 6px 0 0'" />
+      <span v-if="!compact">{{ $t("FileManager.buttonText") }}</span>
     </BIMDataButton>
     <transition name="fade">
       <NewFolderForm
@@ -63,6 +66,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    compact: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -72,7 +79,7 @@ export default {
   created() {
     document.addEventListener("keydown", this.onKeyDown);
   },
-  destroyed() {
+  unmounted() {
     document.removeEventListener("keydown", this.onKeyDown);
   },
   methods: {
@@ -94,13 +101,14 @@ export default {
 <style scoped lang="scss">
 .folder-creation-button {
   position: relative;
-  min-width: 25%;
+  flex-shrink: 0;
 
   &__form {
     position: absolute;
-    top: calc(100% + var(--spacing-unit));
-    left: 0px;
+    top: calc(100% + var(--spacing-unit) / 2);
+    right: 0px;
     width: 260px;
+    max-width: calc(100vw - 2 * var(--spacing-unit));
     box-shadow: var(--box-shadow);
     z-index: 1;
   }
