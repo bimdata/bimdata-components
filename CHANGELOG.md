@@ -1,3 +1,14 @@
+# [1.11.0](https://github.com/bimdata/bimdata-components/compare/v1.10.3...v1.11.0) (2026-12-22)
+
+
+### chore
+
+* update dependencies ([5fb73e3](https://github.com/bimdata/bimdata-components/commit/5fb73e3fa6c27c59b7e8cecfd3ac24ab3acf3abe))
+
+### MINOR
+
+* release ([ec65c0d](https://github.com/bimdata/bimdata-components/commit/ec65c0dcad2be7be1b485fb5787a136a6e8f5709))
+
 ## [1.10.3](https://github.com/bimdata/bimdata-components/compare/v1.10.2...v1.10.3) (2026-09-11)
 
 
