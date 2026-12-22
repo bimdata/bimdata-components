@@ -50,6 +50,78 @@
         "download": "Scaricare",
         "delete": "Cancellare",
         "deleteTitle": "Eliminazione di file",
-        "deleteDetail": "Stai per eliminare definitivamente i seguenti file/cartelle"
+        "deleteDetail": "Stai per eliminare definitivamente i seguenti file/cartelle",
+        "searchPlaceholder": "Cerca file, cartelle, tipi, tag…",
+        "projectFiles": "File del progetto",
+        "recentFiles": "File recenti",
+        "filters": "Filtri",
+        "tags": "Tag",
+        "results": "Nessun risultato | {n} risultato | {n} risultati",
+        "items": "Vuota | {n} elemento | {n} elementi",
+        "selected": "{n} selezionato | {n} selezionato | {n} selezionati",
+        "inProject": "Tutto il progetto",
+        "searchScope": "Ambito di ricerca",
+        "clear": "Cancella",
+        "clearFilters": "Cancella filtri",
+        "noResults": "Nessun risultato",
+        "noResultsHint": "Prova altre parole chiave o rimuovi alcuni filtri.",
+        "searchEverywhere": "Cerca in tutto il progetto",
+        "noFiles": "Ancora nessun file",
+        "emptyFolderHint": "Trascina qui i file per caricarli",
+        "dropFiles": "Rilascia i file per caricarli in «{name}»",
+        "uploading": "Caricamento…",
+        "justNow": "Adesso",
+        "viewMode": "Modalità di visualizzazione",
+        "location": "Posizione",
+        "more": "Altro",
+        "actions": "Azioni",
+        "showInFolder": "Mostra nella cartella",
+        "loadError": "Impossibile caricare i file del progetto",
+        "retry": "Riprova",
+        "sort": {
+            "relevance": "Pertinenza",
+            "name": "Nome",
+            "date": "Modificato",
+            "size": "Dimensione",
+            "kind": "Tipo"
+        },
+        "views": {
+            "list": "Elenco",
+            "grid": "Griglia"
+        },
+        "kinds": {
+            "POINT_CLOUD": "Nuvola di punti",
+            "PHOTOSPHERE": "Fotosfera",
+            "OTHER": "Altro"
+        },
+        "contentMode": "Contenuto",
+        "contentModes": {
+            "browse": {
+                "label": "Albero",
+                "hint": "Sfoglia cartelle e file"
+            },
+            "files": {
+                "label": "File",
+                "hint": "Tutti i file di questa cartella e delle sue sottocartelle"
+            },
+            "folders": {
+                "label": "Cartelle",
+                "hint": "Mostra solo le cartelle"
+            }
+        },
+        "noFolders": "Nessuna sottocartella",
+        "moreTags": "+{n} tag | +{n} tag | +{n} tag",
+        "searchTags": "Cerca un tag",
+        "showFilters": "Mostra filtri",
+        "hideFilters": "Nascondi filtri",
+        "moreTypes": "+{n} tipo | +{n} tipo | +{n} tipi",
+        "searchTypes": "Cerca un tipo",
+        "page": "Pagina {n}",
+        "pageSelected": "Pagina {n} selezionata",
+        "selectPage": "Seleziona una pagina",
+        "pages": "Pagine {list}",
+        "pagesCount": "{n} pagina | {n} pagina | {n} pagine",
+        "pagesSelected": "{n} pagina selezionata | {n} pagina selezionata | {n} pagine selezionate",
+        "selectPages": "Seleziona pagine"
     }
 }

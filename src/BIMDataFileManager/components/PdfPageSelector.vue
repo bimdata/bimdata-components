@@ -26,13 +26,16 @@
           v-for="page of pages"
           :key="page.id"
           class="pdf-page"
-          :class="{ selected: selectedPage && selectedPage.id === page.id }"
-          @click="
-            selectedPage =
-              selectedPage && selectedPage.id === page.id ? null : page
-          "
+          :class="{ selected: isSelected(page) }"
+          role="option"
+          :aria-selected="String(isSelected(page))"
+          tabindex="0"
+          @click="toggle(page)"
+          @keydown.enter.prevent="toggle(page)"
+          @keydown.space.prevent="toggle(page)"
         >
           <div class="pdf-page__img">
+            <SelectMark class="pdf-page__mark" :checked="isSelected(page)" :multi="multi" />
             <template v-if="page.map_file">
               <img :src="page.map_file" :alt="`page ${page.page_number}`" />
             </template>
@@ -52,42 +55,84 @@
         color="primary"
         fill
         radius
-        @click="$emit('select', selectedPage)"
+        :disabled="!selected.length"
+        @click="validate"
       >
-        {{ $t("BIMDataComponents.t.validate") }}
+        {{ buttonLabel }}
       </BIMDataButton>
     </div>
   </div>
 </template>
 
 <script>
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
+import SelectMark from "./SelectMark.vue";
 
 export default {
+  components: { SelectMark },
   props: {
     model: {
       type: Object,
       required: true,
     },
-    modelSelectedPage: {
-      type: Object,
-      default: null,
+    /** Pages already selected (page models). */
+    selectedPages: {
+      type: Array,
+      default: () => [],
+    },
+    /** Several pages can be selected. */
+    multi: {
+      type: Boolean,
+      default: false,
     },
   },
+  /**
+   * select: the selected page (or `null`), an array of pages if `multi`.
+   */
   emits: ["select", "close"],
-  setup(props, emit) {
-    const pages = computed(() => [props.model].concat(props.model.children ?? []))
-    const selectedPage = ref(null);
+  setup(props, { emit }) {
+    const { t } = useI18n();
+
+    // The PDF model is the first page, its children are the next ones
+    const pages = computed(() => [props.model].concat(props.model.children ?? []));
+    const selected = ref([]);
 
     watch(
-      () => props.modelSelectedPage,
-      page => {
-        if (page) selectedPage.value = page;
-      },
+      () => props.selectedPages,
+      value => (selected.value = [...(value ?? [])]),
       { immediate: true }
     );
 
-    return { pages, selectedPage };
+    const isSelected = page => selected.value.some(p => p.id === page.id);
+
+    const toggle = page => {
+      if (isSelected(page)) {
+        selected.value = selected.value.filter(p => p.id !== page.id);
+      } else {
+        selected.value = props.multi ? [...selected.value, page] : [page];
+      }
+    };
+
+    const sortedSelection = computed(() =>
+      [...selected.value].sort((a, b) => (a.page_number ?? 0) - (b.page_number ?? 0))
+    );
+
+    const buttonLabel = computed(() => {
+      const count = selected.value.length;
+      if (!count) {
+        return t(props.multi ? "FileManager.selectPages" : "FileManager.selectPage");
+      }
+      if (count === 1) {
+        return t("FileManager.pageSelected", { n: selected.value[0].page_number });
+      }
+      return t("FileManager.pagesSelected", count);
+    });
+
+    const validate = () =>
+      emit("select", props.multi ? sortedSelection.value : sortedSelection.value[0] ?? null);
+
+    return { pages, selected, isSelected, toggle, buttonLabel, validate };
   },
 };
 </script>
@@ -129,6 +174,8 @@ export default {
       cursor: pointer;
 
       &__img {
+        position: relative;
+        box-sizing: border-box;
         width: 157px;
         height: 218px;
         background-color: var(--color-white);
@@ -149,8 +196,28 @@ export default {
         font-weight: bold;
       }
 
+      &__mark {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+      }
+
+      &:focus-visible {
+        outline: none;
+
+        .pdf-page__img {
+          outline: 2px solid var(--color-primary-light, var(--color-primary));
+          outline-offset: 2px;
+        }
+      }
+
       &.selected .pdf-page__img {
         border: 4px solid var(--color-primary);
+      }
+
+      &.selected .pdf-page__mark {
+        top: 4px;
+        right: 4px;
       }
     }
   }

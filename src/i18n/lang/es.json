@@ -50,6 +50,78 @@
         "download": "Descargar",
         "delete": "Borrar",
         "deleteTitle": "Eliminar archivos",
-        "deleteDetail": "Está a punto de eliminar permanentemente los siguientes archivos / carpetas"
+        "deleteDetail": "Está a punto de eliminar permanentemente los siguientes archivos / carpetas",
+        "searchPlaceholder": "Buscar archivos, carpetas, tipos, etiquetas…",
+        "projectFiles": "Archivos del proyecto",
+        "recentFiles": "Archivos recientes",
+        "filters": "Filtros",
+        "tags": "Etiquetas",
+        "results": "Sin resultados | {n} resultado | {n} resultados",
+        "items": "Vacío | {n} elemento | {n} elementos",
+        "selected": "{n} seleccionado | {n} seleccionado | {n} seleccionados",
+        "inProject": "Todo el proyecto",
+        "searchScope": "Ámbito de búsqueda",
+        "clear": "Borrar",
+        "clearFilters": "Borrar filtros",
+        "noResults": "Sin resultados",
+        "noResultsHint": "Pruebe con otras palabras clave o quite algunos filtros.",
+        "searchEverywhere": "Buscar en todo el proyecto",
+        "noFiles": "Todavía no hay archivos",
+        "emptyFolderHint": "Suelte archivos aquí para subirlos",
+        "dropFiles": "Suelte los archivos para subirlos a «{name}»",
+        "uploading": "Subiendo…",
+        "justNow": "Ahora mismo",
+        "viewMode": "Modo de visualización",
+        "location": "Ubicación",
+        "more": "Más",
+        "actions": "Acciones",
+        "showInFolder": "Mostrar en la carpeta",
+        "loadError": "No se pudieron cargar los archivos del proyecto",
+        "retry": "Reintentar",
+        "sort": {
+            "relevance": "Relevancia",
+            "name": "Nombre",
+            "date": "Modificado",
+            "size": "Tamaño",
+            "kind": "Tipo"
+        },
+        "views": {
+            "list": "Lista",
+            "grid": "Cuadrícula"
+        },
+        "kinds": {
+            "POINT_CLOUD": "Nube de puntos",
+            "PHOTOSPHERE": "Fotoesfera",
+            "OTHER": "Otro"
+        },
+        "contentMode": "Contenido",
+        "contentModes": {
+            "browse": {
+                "label": "Árbol",
+                "hint": "Explorar carpetas y archivos"
+            },
+            "files": {
+                "label": "Archivos",
+                "hint": "Todos los archivos de esta carpeta y sus subcarpetas"
+            },
+            "folders": {
+                "label": "Carpetas",
+                "hint": "Mostrar solo las carpetas"
+            }
+        },
+        "noFolders": "Sin subcarpetas",
+        "moreTags": "+{n} etiqueta | +{n} etiqueta | +{n} etiquetas",
+        "searchTags": "Buscar una etiqueta",
+        "showFilters": "Mostrar filtros",
+        "hideFilters": "Ocultar filtros",
+        "moreTypes": "+{n} tipo | +{n} tipo | +{n} tipos",
+        "searchTypes": "Buscar un tipo",
+        "page": "Página {n}",
+        "pageSelected": "Página {n} seleccionada",
+        "selectPage": "Seleccione una página",
+        "pages": "Páginas {list}",
+        "pagesCount": "{n} página | {n} página | {n} páginas",
+        "pagesSelected": "{n} página seleccionada | {n} página seleccionada | {n} páginas seleccionadas",
+        "selectPages": "Seleccione páginas"
     }
 }

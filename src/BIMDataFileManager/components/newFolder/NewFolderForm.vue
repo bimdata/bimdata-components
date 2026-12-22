@@ -71,7 +71,7 @@ export default {
   mounted() {
     this.timeoutId = setTimeout(() => this.$refs.nameInput.focus(), 200);
   },
-  destroyed() {
+  unmounted() {
     document.removeEventListener("keydown", this.onKeyDown);
     clearTimeout(this.timeoutId);
   },

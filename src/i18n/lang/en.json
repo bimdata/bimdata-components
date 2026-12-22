@@ -50,9 +50,81 @@
         "buttonText": "New folder",
         "addFileButtonText": "Upload a file",
         "deleteTitle": "Deleting Files",
-        "deleteDetail":"You are about to permanently delete the following files / folders",
+        "deleteDetail": "You are about to permanently delete the following files / folders",
         "dmsRoot": "Root of the project's DMS",
-        "pdfPageSelectorTitle": "Select a page"
+        "pdfPageSelectorTitle": "Select a page",
+        "searchPlaceholder": "Search files, folders, types, tags…",
+        "projectFiles": "Project files",
+        "recentFiles": "Recent files",
+        "filters": "Filters",
+        "tags": "Tags",
+        "results": "No results | {n} result | {n} results",
+        "items": "Empty | {n} item | {n} items",
+        "selected": "{n} selected | {n} selected | {n} selected",
+        "inProject": "Whole project",
+        "searchScope": "Search scope",
+        "clear": "Clear",
+        "clearFilters": "Clear filters",
+        "noResults": "No results",
+        "noResultsHint": "Try other keywords, or remove some filters.",
+        "searchEverywhere": "Search the whole project",
+        "noFiles": "No files yet",
+        "emptyFolderHint": "Drop files here to upload them",
+        "dropFiles": "Drop files to upload them to \"{name}\"",
+        "uploading": "Uploading…",
+        "justNow": "Just now",
+        "viewMode": "Display mode",
+        "location": "Location",
+        "more": "More",
+        "actions": "Actions",
+        "showInFolder": "Show in folder",
+        "loadError": "Unable to load the project files",
+        "retry": "Retry",
+        "sort": {
+            "relevance": "Relevance",
+            "name": "Name",
+            "date": "Modified",
+            "size": "Size",
+            "kind": "Type"
+        },
+        "views": {
+            "list": "List",
+            "grid": "Grid"
+        },
+        "kinds": {
+            "POINT_CLOUD": "Point cloud",
+            "PHOTOSPHERE": "Photosphere",
+            "OTHER": "Other"
+        },
+        "contentMode": "Content",
+        "contentModes": {
+            "browse": {
+                "label": "Tree",
+                "hint": "Browse folders and files"
+            },
+            "files": {
+                "label": "Files",
+                "hint": "All the files of this folder and its subfolders"
+            },
+            "folders": {
+                "label": "Folders",
+                "hint": "Display folders only"
+            }
+        },
+        "noFolders": "No subfolders",
+        "moreTags": "+{n} tag | +{n} tag | +{n} tags",
+        "searchTags": "Search a tag",
+        "showFilters": "Show filters",
+        "hideFilters": "Hide filters",
+        "moreTypes": "+{n} type | +{n} type | +{n} types",
+        "searchTypes": "Search a type",
+        "page": "Page {n}",
+        "pageSelected": "Page {n} selected",
+        "selectPage": "Select a page",
+        "pages": "Pages {list}",
+        "pagesCount": "{n} page | {n} page | {n} pages",
+        "pagesSelected": "{n} page selected | {n} page selected | {n} pages selected",
+        "selectPages": "Select pages"
     },
     "MetaBuildingStructure": {
         "title": "Meta-Building Structure",

@@ -1,436 +1,366 @@
 <template>
-  <div class="file-card" @click="onClick">
-    <div
-      class="file-card__content"
-      :class="{
-        'file-card__content--selected': selected,
-        'file-card__content--disabled': disabled,
-        'file-card__content--hover':
-          (select && !success && !disabled) || isFolder,
-      }"
-    >
-      <div class="file-card__content__header">
-        <div class="file-card__content__header__btn-menu">
-          <BIMDataIconSuccess
-            v-if="success"
-            size="s"
-            fill
-            color="success"
-            class="file-card__content__header__btn-menu__success"
-          />
+  <div
+    class="file-card"
+    :class="{
+      'file-card--selected': selected,
+      'file-card--disabled': disabled,
+      'file-card--clickable': clickable,
+      'file-card--flash': flash,
+    }"
+    role="option"
+    :aria-selected="select ? String(selected) : undefined"
+    :aria-disabled="disabled ? 'true' : undefined"
+    :aria-label="node.name"
+    :tabindex="0"
+    @click="emit('activate', $event.currentTarget, 'click')"
+    @keydown.enter.prevent.self="emit('activate', $event.currentTarget, 'key')"
+    @keydown.space.prevent.self="emit('activate', $event.currentTarget, 'key')"
+  >
+    <div class="file-card__preview">
+      <div class="file-card__corner file-card__corner--left">
+        <KindTag v-if="!folder" :kind="entry.kind" />
+      </div>
+      <div class="file-card__corner file-card__corner--right">
+        <!-- Menu first: the status (progress, success, selection mark) is always in the corner -->
+        <button
+          v-if="canMenu && !uploading"
+          type="button"
+          class="file-card__menu-btn"
+          :aria-label="$t('FileManager.actions')"
+          @click.stop="emit('menu', $event.currentTarget)"
+          @keydown.stop
+        >
+          <BIMDataIconEllipsis size="m" fill color="granite" />
+        </button>
+        <!-- Fixed slot: centered at the same distance from the top and right edges -->
+        <span v-if="uploading || success || (select && !folder)" class="file-card__status">
           <PieProgressSpinner
-            v-else-if="loading && !success"
-            :progress="percentCompleted"
-            class="file-card__content__header__btn-menu__spinner"
+            v-if="uploading"
+            class="file-card__progress"
+            :progress="node.progress || 0"
           />
-          <BIMDataButton
-            ghost
-            rounded
-            icon
-            v-else-if="edit"
-            @click.stop="toggleMenu"
-            class="file-card__content__header__btn-menu__edit"
-            :disabled="success"
-          >
-            <BIMDataIconEllipsis size="l" fill color="granite-light" />
-          </BIMDataButton>
-          <div v-else-if="!isFolder" class="selection-box">
-            <template v-if="pdfModelLoading">
-              <BIMDataSpinner style="margin: 6px" />
-            </template>
-            <template v-else>
-              <BIMDataCheckbox
-                :disabled="disabled"
-                v-if="multiSelect"
-                :modelValue="selected"
-                class="file-card__content__header__btn-menu__checkbox"
-              />
-              <BIMDataRadio
-                :disabled="disabled"
-                v-else
-                big
-                :modelValue="selected"
-                name="BIMDataFileCardRadio"
-              />
-            </template>
-            <div v-if="pdfPage" class="selection-text">
-              {{ `page ${pdfPage.page_number}` }}
-            </div>
-          </div>
-        </div>
-        <template v-if="file.nature === 'Folder'">
-          <BIMDataIconFolder size="xl" fill color="primary" />
-        </template>
-        <template v-else>
-          <BIMDataFileIcon :fileName="file.file_name" :size="25" />
-        </template>
+          <BIMDataIconSuccess v-else-if="success" size="s" fill color="success" />
+          <SelectMark v-else :checked="selected" :multi="multi" :disabled="disabled" />
+        </span>
       </div>
-      <div
-        class="file-card__content__menu"
-        v-if="menuDisplayed"
-        v-click-away="away"
+
+      <BIMDataIconFolder v-if="folder" size="xxl" fill color="primary" />
+      <component v-else-if="polychromeIcon" :is="polychromeIcon" size="xl" />
+      <BIMDataFileIcon v-else :fileName="node.file_name || node.name" :size="34" />
+
+      <span v-if="pageLabel" class="file-card__page">
+        {{ pageLabel }}
+      </span>
+    </div>
+
+    <div class="file-card__body">
+      <div class="file-card__name" :title="node.name">
+        <HighlightText :text="node.name" :terms="terms" />
+      </div>
+      <button
+        v-if="showPath"
+        type="button"
+        class="file-card__path"
+        :title="$t('FileManager.showInFolder') + ' — ' + pathText"
+        @click.stop="emit('reveal')"
+        @keydown.stop
       >
-        <BIMDataButton
-          v-if="viewPdf && file.model_type === 'PDF'"
-          color="default"
-          ghost
-          radius
-          width="100%"
-          @click.stop="onViewClick"
-        >
-          {{ $t("BIMDataComponents.t.view") }}
-        </BIMDataButton>
-        <BIMDataButton
-          color="default"
-          ghost
-          radius
-          width="100%"
-          @click.stop="onRenameClick"
-        >
-          {{ $t("BIMDataComponents.t.rename") }}
-        </BIMDataButton>
-        <BIMDataButton
-          color="default"
-          ghost
-          radius
-          width="100%"
-          @click.stop="onDownloadClick"
-        >
-          {{ $t("BIMDataComponents.t.download") }}
-        </BIMDataButton>
-        <BIMDataButton
-          v-if="writeAccess"
-          color="high"
-          ghost
-          radius
-          width="100%"
-          @click.stop="onDeleteClick"
-        >
-          {{ $t("BIMDataComponents.t.delete") }}
-        </BIMDataButton>
-      </div>
-      <div class="file-card__content__footer">
-        <MultiLineTextBox
-          class="file-card__content__footer__name"
-          :text="file.name"
-        />
-        <div class="file-card__content__footer__date">
-          {{ file.updated_at.toLocaleDateString() }}
-        </div>
-        <template v-if="initials">
-          <div class="file-card__content__footer__initials">
-            {{ initials }}
-          </div>
-        </template>
+        <BIMDataIconFolder size="xxxs" fill color="granite-light" />
+        <span>{{ pathText }}</span>
+      </button>
+      <div class="file-card__meta">
+        <span v-if="uploading">{{ $t("FileManager.uploading") }}</span>
+        <span v-else-if="folder">{{ $t("FileManager.items", itemCount) }}</span>
+        <span v-else :title="fullDate">{{ date }}</span>
+        <span v-if="initials" class="file-card__initials" :title="authorName">
+          {{ initials }}
+        </span>
       </div>
     </div>
   </div>
 </template>
 
-<script>
+<script setup>
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import { formatDate, formatFullDate, isFolder, kindPolychromeIcon } from "../utils/fileIndex.js";
+import HighlightText from "./HighlightText.vue";
+import KindTag from "./KindTag.vue";
 import PieProgressSpinner from "./PieProgressSpinner.vue";
-import MultiLineTextBox from "./MultiLineTextBox/MultiLineTextBox.vue";
+import SelectMark from "./SelectMark.vue";
 
-export default {
-  components: {
-    PieProgressSpinner,
-    MultiLineTextBox,
-  },
-  props: {
-    disabled: {
-      type: Boolean,
-      default: false,
-    },
-    writeAccess: {
-      type: Boolean,
-      default: false,
-    },
-    width: {
-      type: String,
-      default: "140px",
-    },
-    file: {
-      type: Object,
-      required: true,
-    },
-    projectId: {
-      type: Number,
-      required: true,
-    },
-    spaceId: {
-      type: Number,
-      required: true,
-    },
-    apiUrl: {
-      type: String,
-      required: true,
-    },
-    accessToken: {
-      type: String,
-      required: true,
-    },
-    select: {
-      type: Boolean,
-      default: false,
-    },
-    selected: {
-      type: Boolean,
-      default: false,
-    },
-    multi: {
-      type: Boolean,
-      default: false,
-    },
-    success: {
-      type: Boolean,
-      default: false,
-    },
-    viewPdf: {
-      type: Boolean,
-      default: false,
-    },
-    pdfModelLoading: {
-      type: Boolean,
-      default: false,
-    },
-    pdfPage: {
-      type: Object,
-      default: null
-    },
-  },
-  emits: [
-    "rename",
-    "delete",
-    "download",
-    "edit",
-    "view",
-    "open-folder",
-    "toggle-select",
-    "loaded",
-    "load-error",
-  ],
-  data() {
-    return {
-      menuDisplayed: false,
-      percentCompleted: 0,
-    };
-  },
-  computed: {
-    multiSelect() {
-      return this.select && this.multi;
-    },
-    edit() {
-      return !this.loading && !this.select;
-    },
-    isFolder() {
-      return this.file.nature === "Folder";
-    },
-    loading() {
-      return this.file.fileToLoad;
-    },
-    initials() {
-      return (
-        this.file.created_by &&
-        (
-          `${this.file.created_by.firstname[0] || ""}` +
-          `${this.file.created_by.lastname[0] || ""}`
-        ).toUpperCase()
-      );
-    },
-  },
-  async created() {
-    document.addEventListener("keydown", this.onKeyDown);
+const props = defineProps({
+  entry: { type: Object, required: true },
+  terms: { type: Array, default: () => [] },
+  showPath: { type: Boolean, default: false },
+  select: { type: Boolean, default: false },
+  multi: { type: Boolean, default: false },
+  selected: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  success: { type: Boolean, default: false },
+  pageLabel: { type: String, default: null },
+  canMenu: { type: Boolean, default: false },
+  flash: { type: Boolean, default: false },
+});
 
-    if (this.file.fileToLoad) {
-      const formData = new FormData();
-      formData.append("file", this.file.fileToLoad);
-      formData.append("name", this.file.fileToLoad.name);
-      formData.append("parent_id", this.file.folder.id);
+const emit = defineEmits(["activate", "menu", "reveal"]);
 
-      const request = new XMLHttpRequest();
-      request.open(
-        "POST",
-        `${this.apiUrl}/cloud/${this.spaceId}/project/${this.projectId}/document`
-      );
-      request.setRequestHeader("authorization", `Bearer ${this.accessToken}`);
+const { t, locale } = useI18n();
 
-      request.addEventListener("progress", e => {
-        this.percentCompleted = (e.loaded / e.total) * 100;
-      });
-
-      request.addEventListener("load", () => {
-        if (request.status === 201) {
-          const file = JSON.parse(request.response);
-          file.updated_at = new Date(file.updated_at);
-          this.$emit("loaded", file);
-        } else {
-          this.$emit("load-error", request.statusText);
-        }
-      });
-
-      request.send(formData);
-    }
-  },
-  destroyed() {
-    document.removeEventListener("keydown", this.onKeyDown);
-  },
-  methods: {
-    onKeyDown(e) {
-      if (e.key === "Escape") {
-        this.menuDisplayed = false;
-      }
-    },
-    onRenameClick() {
-      this.menuDisplayed = false;
-      this.$emit("rename");
-    },
-    onDownloadClick() {
-      this.menuDisplayed = false;
-      this.$emit("download");
-    },
-    onDeleteClick() {
-      this.menuDisplayed = false;
-      this.$emit("delete");
-    },
-    onViewClick() {
-      this.menuDisplayed = false;
-      this.$emit("view");
-    },
-    onClick() {
-      if (this.isFolder) {
-        this.$emit("open-folder");
-      } else if (!this.success && !this.disabled && !this.loading && this.select) {
-        this.$emit("toggle-select", this.file);
-      }
-    },
-    toggleMenu() {
-      this.menuDisplayed = !this.menuDisplayed;
-    },
-    away() {
-      setTimeout(() => {
-        this.menuDisplayed = false;
-      });
-    },
-  },
-};
+const node = computed(() => props.entry.node);
+const folder = computed(() => isFolder(node.value));
+const polychromeIcon = computed(() => kindPolychromeIcon(props.entry.kind));
+const uploading = computed(() => Boolean(node.value.fileToLoad));
+const clickable = computed(
+  () => folder.value || (!props.disabled && !uploading.value)
+);
+// Displayed children only (filtered / hidden files are not counted)
+const itemCount = computed(() => props.entry.children?.length ?? 0);
+const date = computed(() =>
+  formatDate(node.value.updated_at, locale.value, t("FileManager.justNow"))
+);
+const fullDate = computed(() => formatFullDate(node.value.updated_at, locale.value));
+const pathText = computed(() =>
+  props.entry.path.length
+    ? props.entry.path.map(n => n.name).join(" / ")
+    : t("FileManager.projectFiles")
+);
+const authorName = computed(() => {
+  const user = node.value.created_by;
+  return user ? `${user.firstname || ""} ${user.lastname || ""}`.trim() : "";
+});
+const initials = computed(() => {
+  const user = node.value.created_by;
+  if (!user) return "";
+  return `${user.firstname?.[0] || ""}${user.lastname?.[0] || ""}`.toUpperCase();
+});
 </script>
 
 <style scoped lang="scss">
 .file-card {
-  height: 192px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
   box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background-color: var(--color-white);
+  box-shadow: var(--box-shadow);
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: box-shadow 0.15s, border-color 0.15s;
 
-  &__content {
-    box-sizing: border-box;
-    height: calc(100% - 24px);
-    width: calc(100% - 24px);
-    background-color: var(--color-white);
-    box-shadow: var(--box-shadow);
+  &--clickable {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    &--clickable:hover {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+  }
+
+  &:focus-visible {
+    border-color: var(--color-primary-light, var(--color-primary));
+  }
+
+  &--selected {
+    border-color: var(--color-primary);
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+    .file-card__preview > :not(.file-card__corner),
+    .file-card__body {
+      opacity: 0.45;
+      filter: grayscale(100%);
+    }
+  }
+
+  &--flash {
+    animation: fm-card-flash 1.6s ease-out;
+  }
+
+  &__preview {
     position: relative;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-silver-light);
+  }
 
-    &__menu {
-      position: absolute;
-      background-color: var(--color-white);
-      z-index: 1;
-      left: calc(var(--spacing-unit) / 3);
-      right: calc(var(--spacing-unit) / 3);
-      top: calc(var(--spacing-unit) * 3);
-      box-shadow: var(--box-shadow);
+  &__corner {
+    position: absolute;
+    top: 4px;
+    display: flex;
+    align-items: center;
+
+    &--left {
+      left: 6px;
+      max-width: calc(50% - 6px);
     }
 
-    &--selected {
-      border: solid var(--color-primary) 3px;
+    &--right {
+      right: 4px;
+      min-height: 32px;
     }
+  }
 
-    &--disabled {
-      .file-card__content__header {
-        filter: grayscale(100%);
-      }
-    }
+  // 32px box at 4px from the edges: its content is centered 20px from the
+  // top and from the right
+  &__status {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-    &:not(.file-card__content--selected) {
-      padding: 3px;
-    }
+  &__progress {
+    display: flex;
+    color: var(--color-primary);
+  }
 
-    &--hover {
-      cursor: pointer;
+  // Narrow (the icon is a vertical ellipsis), close to the status slot
+  &__menu-btn {
+    width: 24px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    @media (hover: hover) {
       &:hover {
-        box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.3);
+        background-color: var(--color-silver-light);
       }
     }
 
-    &__header {
-      box-sizing: border-box;
-      height: 65px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      border-bottom: solid 1px var(--color-silver-light);
+    // Overlaps the empty part of the status slot: dots next to the mark
+    &:not(:last-child) {
+      margin-right: -8px;
+    }
 
-      &__btn-menu {
-        position: absolute;
-        top: 0px;
-        right: 0px;
+    @media (pointer: coarse) {
+      // Bigger touch target, same layout size (stays aligned with the mark)
+      width: 32px;
+      height: 40px;
+      margin: -4px 0;
 
-        &__checkbox {
-          top: 6px;
-          right: 6px;
-        }
+      &:not(:last-child) {
+        margin-right: -10px;
+      }
+    }
+  }
 
-        .selection-box {
-          position: relative;
-          .selection-text {
-            position: absolute;
-            right: 0;
-            margin-top: 12px;
-            margin-right: 6px;
-            font-size: 12px;
-            white-space: nowrap;
-          }
-        }
+  &__page {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 11px;
+    white-space: nowrap;
+    color: var(--color-white);
+    background-color: var(--color-primary);
+  }
+
+  &__body {
+    flex: 1;
+    min-height: 0;
+    padding: calc(var(--spacing-unit) / 2) calc(var(--spacing-unit) * 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  &__name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.6em;
+    line-height: 1.3em;
+    font-weight: bold;
+    color: var(--color-granite-dark, var(--color-granite));
+    word-break: break-word;
+  }
+
+  &__path {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-granite);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-primary);
+        text-decoration: underline;
       }
     }
 
-    &__footer {
-      height: calc(100% - 65px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      box-sizing: border-box;
-      font-size: 12px;
-
-      padding: var(--spacing-unit);
-
-      &__name {
-        font-weight: bold;
-        color: var(--color-granite);
-      }
-
-      &__date {
-        color: var(--color-granite-light);
-      }
-
-      &__initials {
-        position: absolute;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-color: var(--color-primary);
-        font-size: calc(var(--spacing-unit) / 1.1);
-        color: var(--color-silver-light);
-        line-height: 2px;
-        border-radius: 50%;
-        height: 20px;
-        width: 20px;
-        bottom: 9px;
-        right: 18px;
-      }
+    @media (pointer: coarse) {
+      pointer-events: none;
     }
+  }
+
+  &__meta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    color: var(--color-granite-light);
+    white-space: nowrap;
+
+    > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__initials {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 9px;
+    color: var(--color-silver-light);
+    background-color: var(--color-primary);
+  }
+}
+
+@keyframes fm-card-flash {
+  0%,
+  40% {
+    box-shadow: 0 0 0 4px var(--color-secondary-light, #fff1a8);
   }
 }
 </style>

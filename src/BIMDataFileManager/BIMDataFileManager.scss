@@ -1,123 +1,296 @@
 .bimdata-file-manager {
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
-
+  height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-unit);
-  position: relative;
+  overflow: hidden;
+  background-color: var(--color-white);
+  color: var(--color-text, var(--color-black));
+  outline: none;
 
   &__pdf-viewer {
     position: absolute;
-    z-index: 2;
-    right: 0;
-    top: 0;
-  }
-
-  &__header {
-    display: flex;
-    padding: 0 var(--spacing-unit);
-
-    &--xs {
-      flex-direction: column;
-
-      .bimdata-file-manager__header__upload {
-        margin: var(--spacing-unit) 0;
-      }
-    }
-
-    &--s,
-    &--m {
-      flex-wrap: wrap;
-      > * {
-        flex-shrink: 1;
-        flex-basis: calc(50% - (var(--spacing-unit) / 2));
-      }
-      .bimdata-file-manager__search {
-        flex-basis: 100%;
-        margin-top: var(--spacing-unit);
-      }
-      .bimdata-file-manager__header__upload {
-        margin-left: var(--spacing-unit);
-      }
-    }
-
-    &--l {
-      .bimdata-file-manager__header__upload {
-        margin: 0 var(--spacing-unit);
-      }
-    }
-  }
-
-  &__navigation {
-    padding: 0 var(--spacing-unit);
-    height: 31px;
-    flex-shrink: 0;
-    font-weight: bold;
-    margin-top: 12px;
-    &__content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      &--empty {
-        display: flex;
-        align-items: center;
-        height: 100%;
-      }
-    }
+    z-index: 30;
+    inset: 0;
   }
 
   &__pdf-page-selector {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    z-index: 25;
+    inset: 0;
   }
 
   &__modal {
     position: absolute;
-    top: 0px;
-    left: 0px;
-    right: 0px;
-    bottom: 0px;
+    z-index: 25;
+    inset: 0;
     display: flex;
     justify-content: center;
     align-items: center;
+
     &::before {
       content: "";
-      height: 100%;
-      width: 100%;
       position: absolute;
-      left: 0;
-      right: 0;
+      inset: 0;
       background-color: var(--color-primary);
       opacity: 0.9;
     }
   }
+}
 
-  &__container {
-    overflow-y: auto;
-    height: 100%;
+/* Toolbar ------------------------------------------------------------------ */
 
-    &--empty {
-      margin: var(--spacing-unit);
-      background-color: var(--color-silver-light);
-      display: flex;
-      justify-content: center;
-      align-content: center;
-      height: 100%;
+.fm-toolbar {
+  flex-shrink: 0;
+  padding: var(--spacing-unit) var(--spacing-unit) calc(var(--spacing-unit) / 2);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-unit) / 2);
 
-      div {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        font-size: small;
-        color: var(--color-granite);
-        span {
-          margin-top: calc(var(--spacing-unit) * 2);
-        }
+  &__search {
+    position: relative;
+    flex: 1 1 200px;
+    min-width: 0;
+
+    &__input {
+      position: relative;
+
+      // Room for the filter toggle embedded at the end of the input
+      .bimdata-search-bar {
+        box-sizing: border-box;
+        padding-right: var(--fm-search-end, 0);
       }
     }
+
+    &__filters {
+      position: absolute;
+      top: 50%;
+      right: 3px;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__display,
+  &__create {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) / 2);
+  }
+}
+
+.fm-segmented-icons {
+  display: flex;
+  padding: 2px;
+  border-radius: 4px;
+  background-color: var(--color-silver-light);
+
+  &__btn {
+    min-width: 30px;
+    height: 28px;
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    border-radius: 3px;
+    background: none;
+    color: var(--color-granite);
+    font: inherit;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    &--on {
+      background-color: var(--color-white);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-light, var(--color-primary));
+      outline-offset: -2px;
+    }
+  }
+}
+
+/* Content ------------------------------------------------------------------ */
+
+.fm-empty {
+  flex: 1;
+  margin: var(--spacing-unit);
+  padding: var(--spacing-unit);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing-unit) / 2);
+  border-radius: 4px;
+  background-color: var(--color-silver-light);
+  color: var(--color-granite);
+  font-size: 13px;
+  text-align: center;
+
+  strong {
+    margin-top: calc(var(--spacing-unit) / 2);
+    color: var(--color-text, var(--color-black));
+  }
+
+  &__hint {
+    font-size: 12px;
+    color: var(--color-granite-light);
+  }
+
+  &__actions {
+    margin-top: calc(var(--spacing-unit) / 2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--spacing-unit) / 2);
+  }
+}
+
+/* Selection bar ------------------------------------------------------------ */
+
+.fm-selection-bar {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 calc(var(--spacing-unit) / 2) 0 var(--spacing-unit);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid var(--color-silver-light);
+  background-color: var(--color-primary-lighter);
+  font-size: 12px;
+
+  &__text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  &__page {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 50%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  // Same look as the "Clear filters" button
+  &__clear {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    height: 22px;
+    padding: 0 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px dashed var(--color-silver);
+    border-radius: 4px;
+    background-color: var(--color-white);
+    color: var(--color-granite-dark, var(--color-granite));
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--color-primary);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-light, var(--color-primary));
+      outline-offset: 1px;
+    }
+
+    @media (pointer: coarse) {
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+  }
+}
+
+/* Drag & drop -------------------------------------------------------------- */
+
+.fm-drop-overlay {
+  position: absolute;
+  z-index: 18;
+  inset: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-unit);
+  border: 2px dashed var(--color-primary);
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  font-weight: bold;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Layouts ------------------------------------------------------------------ */
+
+.bimdata-file-manager--compact {
+  // Display buttons on their own row above the search
+  .fm-toolbar {
+    flex-wrap: wrap;
+    padding: calc(var(--spacing-unit) / 2);
+    row-gap: calc(var(--spacing-unit) / 2);
+
+    &__display {
+      order: 1;
+      flex: 1 1 100%;
+      justify-content: space-between;
+    }
+
+    &__search {
+      order: 2;
+      flex: 1 1 0;
+    }
+
+    &__create {
+      order: 3;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .fm-segmented-icons__btn {
+    min-width: 38px;
+    height: 36px;
   }
 }
